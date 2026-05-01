@@ -71,7 +71,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import imagenEnterprice from '../../../assets/etica-copia (1).png'
-import { getControladoresPredif } from '../../../api/services/sensoresPreDifServices'
+import { getControladoresPredif, descargarRespaldoPredif } from '../../../api/services/sensoresPreDifServices'
 import { useRouter } from 'vue-router'
 const router = useRouter()
 const data = ref([])
@@ -126,7 +126,7 @@ const handleDownload = async (archivo) => {
     archivo
   }
   try {
-    await descargarRespaldo(respaldo)
+    await descargarRespaldoPredif(respaldo)
   } catch (error) {
     console.error('Error al descargar el archivo:', error)
   } finally {

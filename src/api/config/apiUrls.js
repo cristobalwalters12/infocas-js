@@ -22,6 +22,7 @@ const API_PATHS = {
   getControladoresPredif: '/controladores_presion_diferencial/getControladoresRespaldo', //post con solo el controlador, le pega al SFTP
   getArchivosControladorPredif: '/controladores_presion_diferencial/getArchivosControlador', //post con controlador y carpeta, le pega al SFTP
   respaldarSensoresPredif: '/controladores_presion_diferencial/respaldarSensoresPreDif', //post con controlador y startDateTime y endDateTime
+  descargarRespaldoPredif: '/controladores_presion_diferencial/descargarRespaldo',
   descargatxtGatewayPredif: '/controladores_presion_diferencial/downloadGateway',
   //SENSORES PREDIF NOMBRE DE LOS SENSORES
   getIdsPosibles: '/nombre_sensores_presion_diferencial/idspresiondiferencialPosibles', // get sin parametros
