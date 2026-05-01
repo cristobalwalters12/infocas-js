@@ -135,22 +135,8 @@ const handleDownload = async (archivo) => {
     loading.value = false
   }
 }
-const controlador = (id) => {
-  console.log('id', id)
-  if (id === 'UG65') {
-    return 'UG65'
-  }
-  return id
-}
-const openDialog = () => {
-  dialog.value = true
-}
 const closeDialog = () => {
   dialog.value = false
-}
-
-const verRespaldo = async (item) => {
-  await router.push(`/ArchivoGateway/${item}`)
 }
 
 onMounted(() => fetchArchivosGateway(props.id, props.item))

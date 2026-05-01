@@ -134,6 +134,25 @@ const getAllControladoresPredif = async () => {
   }
 }
 
+const descargarRespaldoPredif = async (respaldo) => {
+  try {
+    const response = await api.post(API_PATHS.descargarRespaldoPredif, respaldo, {
+      responseType: 'blob'
+    })
+    const url = window.URL.createObjectURL(new Blob([response.data]))
+    const link = document.createElement('a')
+    link.href = url
+    link.setAttribute('download', respaldo.archivo)
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    return response.data
+  } catch (error) {
+    console.error('Error al descargar el respaldo:', error)
+    throw error
+  }
+}
+
 const descargatxtGatewayPredif = async (controlador) => {
   try {
     const response = await api.post(API_PATHS.descargatxtGatewayPredif, controlador, {
@@ -165,5 +184,6 @@ export {
   getHistorialSensoresPredif,
   postHistorialSensoresPredif,
   getAllControladoresPredif,
+  descargarRespaldoPredif,
   descargatxtGatewayPredif
 }
